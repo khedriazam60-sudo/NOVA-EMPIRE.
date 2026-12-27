@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090d18"><title>BITCOIN EMPIRE | NOVA</title>
+<style>
+:root{color-scheme:dark;--bg:#090d18;--panel:#111a2b;--line:#24334d;--gold:#f6bd4b;--cyan:#48d9df;--muted:#91a1bb;--green:#57d69a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#1d3152 0,transparent 55%),var(--bg);color:#f4f7ff;font-family:Tahoma,Arial,sans-serif;min-height:100vh}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px max(5vw,18px);border-bottom:1px solid #ffffff12;background:#080d18bb;position:sticky;top:0;backdrop-filter:blur(14px);z-index:3}
+.brand{font-weight:900;letter-spacing:1px}.brand b{color:var(--gold)}.tag{font-size:11px;color:var(--cyan);border:1px solid #48d9df55;padding:6px 10px;border-radius:20px}
+main{max-width:1100px;margin:28px auto;padding:0 18px}.hero{text-align:center;padding:24px 0 30px}.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:2px}.hero h1{font-size:clamp(28px,5vw,48px);margin:12px 0}.hero h1 span{color:var(--gold)}.hero p{color:var(--muted);margin:0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.card{background:linear-gradient(145deg,#17243a,#101827);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 12px 35px #0003}.stat small,.muted{color:var(--muted)}.stat strong{display:block;font-size:clamp(20px,3vw,29px);margin-top:9px}.gold{color:var(--gold)}.cyan{color:var(--cyan)}
+.layout{display:grid;grid-template-columns:1.15fr .85fr;gap:14px;margin-top:14px}.mine{text-align:center;min-height:340px;display:flex;flex-direction:column;align-items:center;justify-content:center}.coin{width:150px;height:150px;border-radius:50%;border:7px solid #ffdc7b;background:radial-gradient(circle at 35% 30%,#fff0ad,#e7a52e 55%,#8d5510);box-shadow:0 0 0 12px #f6bd4b18,0 0 55px #f6bd4b55;display:grid;place-items:center;color:#573500;font-size:78px;font-weight:bold;cursor:pointer;user-select:none;transition:transform .12s}.coin:active{transform:scale(.94)}.mine h2{margin:20px 0 6px}.mine p{color:var(--muted);font-size:13px}.btn{border:0;border-radius:12px;padding:12px 16px;font-weight:bold;cursor:pointer;background:linear-gradient(100deg,#f8cc69,#e99c2b);color:#211605}.btn.secondary{background:#1b2b43;color:#dce9ff;border:1px solid #344965}.btn:disabled{opacity:.45;cursor:not-allowed}.section-title{display:flex;justify-content:space-between;align-items:center;margin:24px 2px 12px}.section-title h2{font-size:18px;margin:0}.items{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.item{display:flex;gap:12px;align-items:center}.emoji{font-size:30px;background:#22324a;border-radius:12px;padding:10px}.item strong{display:block}.item small{color:var(--muted)}.item .btn{margin-right:auto;white-space:nowrap;padding:10px}.task{display:flex;align-items:center;gap:12px;margin:10px 0}.task .btn{margin-right:auto}.notice{font-size:11px;color:#91a1bb;line-height:1.8;margin-top:20px;text-align:center}.bar{height:7px;background:#26344b;border-radius:10px;overflow:hidden;margin-top:10px}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--gold))}
+@media(max-width:720px){.stats{grid-template-columns:1fr}.layout{grid-template-columns:1fr}.items{grid-template-columns:1fr}header{padding:14px 18px}}
+</style></head>
+<body>
+<header><div class="brand">₿ <b>BITCOIN</b> EMPIRE</div><div class="tag">NOVA GAME WORLD</div></header>
+<main>
+<section class="hero"><div class="eyebrow">BUILD • MINE • UPGRADE • DOMINATE</div><h1>امپراتوری استخراج <span>خودت</span> را بساز</h1><p>از یک ماینر کوچک شروع کن و امپراتوری دیجیتال خودت را توسعه بده.</p></section>
+<section class="stats">
+<div class="card stat"><small>موجودی بیت‌کوین بازی</small><strong class="gold" id="coins">0.00000000 BTC</strong></div>
+<div class="card stat"><small>قدرت استخراج</small><strong class="cyan" id="power">0.00000001 BTC / کلیک</strong></div>
+<div class="card stat"><small>الماس</small><strong id="gems">25 💎</strong></div>
+</section>
+<section class="layout">
+<div class="card mine"><div class="coin" id="mine" role="button" tabindex="0" aria-label="استخراج بیت کوین">₿</div><h2>برای استخراج ضربه بزن</h2><p>هر کلیک با قدرت فعلی ماینر به موجودی آزمایشی اضافه می‌کند.</p><div class="bar" style="width:min(280px,90%)"><i id="progress"></i></div></div>
+<div class="card"><div class="section-title"><h2>⚡ مأموریت روزانه</h2><span class="tag">مرحله ۱</span></div>
+<div class="task"><span>⛏️</span><div><strong>اولین استخراج</strong><small>۱۰ بار روی سکه بزن</small></div><button class="btn secondary" id="claim" disabled>دریافت ۵ 💎</button></div>
+<div class="task"><span>🏗️</span><div><strong>توسعه امپراتوری</strong><small>یک ارتقا خریداری کن</small></div><span class="muted" id="upgradeStatus">۰/۱</span></div>
+<div class="section-title"><h2>📊 پیشرفت</h2></div><div class="muted" id="clickCount">استخراج‌ها: ۰</div><p class="muted">با ارتقای تجهیزات، سرعت استخراج بیشتر می‌شود.</p>
+</div></section>
+<div class="section-title"><h2>🖥️ تجهیزات استخراج</h2><span class="muted">ارتقای ماینر</span></div>
+<section class="items">
+<div class="card item"><div class="emoji">🧰</div><div><strong>ماینر پایه</strong><small>قدرت +۱۰۰٪</small></div><button class="btn" id="buyBasic">ارتقا · ۲۰ 💎</button></div>
+<div class="card item"><div class="emoji">❄️</div><div><strong>سیستم خنک‌کننده</strong><small>قدرت +۵۰٪</small></div><button class="btn" id="buyCool">خرید · ۳۰ 💎</button></div>
+</section>
+<div class="section-title"><h2>💎 فروشگاه الماس</h2><span class="muted">پرداخت درون‌برنامه‌ای</span></div>
+<section class="items">
+<div class="card item"><div class="emoji">💎</div><div><strong>۱۰۰ الماس</strong><small>بسته شروع</small></div><button class="btn secondary" id="buyGems">خرید با USDT</button></div>
+<div class="card item"><div class="emoji">👑</div><div><strong>۵۰۰ الماس</strong><small>بسته امپراتور</small></div><button class="btn secondary" id="buyGems2">خرید با USDT</button></div>
+</section>
+<p class="notice">نسخه آزمایشی: موجودی BTC و الماس‌ها امتیاز داخل بازی هستند و استخراج واقعی یا سود مالی ایجاد نمی‌کنند. پرداخت USDT تا زمان اتصال کیف پول و تأیید تراکنش فعال نیست.</p>
+</main>
+<script>
+const defaults={btc:0,gems:25,power:1e-8,clicks:0,upgrades:0,cool:false};
+let s={...defaults,...JSON.parse(localStorage.getItem('novaEmpireSave')||'{}')};
+const $=id=>document.getElementById(id);
+function save(){localStorage.setItem('novaEmpireSave',JSON.stringify(s));render()}
+function fmt(n){return Number(n).toFixed(8)}
+function render(){$('coins').textContent=fmt(s.btc)+' BTC';$('power').textContent=fmt(s.power)+' BTC / کلیک';$('gems').textContent=s.gems+' 💎';$('clickCount').textContent='استخراج‌ها: '+s.clicks;$('claim').disabled=s.clicks<10||s.claimed;$('upgradeStatus').textContent=s.upgrades?'۱/۱':'۰/۱';$('progress').style.width=Math.min(100,s.clicks%10*10)+'%';$('buyBasic').disabled=s.gems<20||s.upgrades>0;$('buyCool').disabled=s.gems<30||s.cool}
+function mine(){s.btc+=s.power;s.clicks++;save()}
+$('mine').addEventListener('click',mine);$('mine').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();mine()}});
+$('claim').onclick=()=>{if(s.clicks>=10&&!s.claimed){s.gems+=5;s.claimed=true;save()}};
+$('buyBasic').onclick=()=>{if(s.gems>=20&&!s.upgrades){s.gems-=20;s.power*=2;s.upgrades=1;save()}};
+$('buyCool').onclick=()=>{if(s.gems>=30&&!s.cool){s.gems-=30;s.power*=1.5;s.cool=true;save()}};
+function paymentInfo(){alert('درگاه پرداخت هنوز متصل نشده است. برای فعال‌سازی پرداخت واقعی USDT باید آدرس عمومی کیف پول و شبکه پرداخت مشخص شود.');}
+$('buyGems').onclick=paymentInfo;$('buyGems2').onclick=paymentInfo;render();
+</script></body></html>
