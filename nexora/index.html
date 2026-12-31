@@ -142,10 +142,7 @@ function apply(lang){
  const put=(selector,value,html=false)=>{const el=document.querySelector(selector);if(el){if(html)el.innerHTML=value;else el.textContent=value}};
  put('.brand span',x.brand+'<small>NEXORA DIGITAL</small>',true);
  put('.links a:nth-child(4)',x.nav4);
- put('.visual-gallery','',false);
- put('.visual-gallery',document.querySelector('.visual-gallery')?.innerHTML||'');
- put('.visual-gallery',x.galleryLabel); // overwritten below intentionally via section aria label
- const gallery=document.querySelector('.visual-gallery');if(gallery){gallery.setAttribute('aria-label',x.galleryLabel);put('.visual-gallery .head span',x.galleryEyebrow);put('.visual-gallery .head h2',x.galleryTitle);put('.visual-gallery .head p',x.galleryText);put('.gallery-tile:nth-child(1) h3',x.gallery1);put('.gallery-tile:nth-child(2) h3',x.gallery2);put('.gallery-tile:nth-child(3) h3',x.gallery3);put('.gallery-tile:nth-child(1) img',x.gallery1);gallery.querySelectorAll('img').forEach((img,i)=>img.alt=[x.gallery1,x.gallery2,x.gallery3][i]||x.galleryLabel)}
+ const gallery=document.querySelector('.visual-gallery');if(gallery){gallery.setAttribute('aria-label',x.galleryLabel);put('.visual-gallery .head span',x.galleryEyebrow);put('.visual-gallery .head h2',x.galleryTitle);put('.visual-gallery .head p',x.galleryText);put('.gallery-tile:nth-child(1) h3',x.gallery1);put('.gallery-tile:nth-child(2) h3',x.gallery2);put('.gallery-tile:nth-child(3) h3',x.gallery3);gallery.querySelectorAll('img').forEach((img,i)=>img.alt=[x.gallery1,x.gallery2,x.gallery3][i]||x.galleryLabel)}
  put('#portals .head span',x.portalEyebrow);put('#portals .head h2',x.portalTitle);put('#portals .head p',x.portalText);
  put('.portal-card:not(.admin) .portal-tag',x.userTag);put('.portal-card:not(.admin) h3',x.userTitle);put('.portal-card:not(.admin) p',x.userText);put('.portal-card:not(.admin) b',x.userAction);
  put('.portal-card.admin .portal-tag',x.adminTag);put('.portal-card.admin h3',x.adminTitle);put('.portal-card.admin p',x.adminText);put('.portal-card.admin b',x.adminAction);put('.portal-hint',x.portalHint);
