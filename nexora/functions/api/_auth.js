@@ -1,0 +1,11 @@
+const enc=new TextEncoder();
+const b64u=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\\+/g,"-").replace(/\\//g,"_").replace(/=+$/,"");
+const fromB64u=s=>Uint8Array.from(atob(s.replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0));
+export async function hashPassword(p){const salt=crypto.getRandomValues(new Uint8Array(16));const k=await crypto.subtle.importKey("raw",enc.encode(p),"PBKDF2",false,["deriveBits"]);const bits=await crypto.subtle.deriveBits({name:"PBKDF2",salt,iterations:210000,hash:"SHA-256"},k,256);return "pbkdf2$210000$"+b64u(salt)+"$"+b64u(bits)}
+export async function verifyPassword(p,s){const [scheme,it,salt,expected]=String(s||"").split("$");if(scheme!=="pbkdf2"||Number(it)!==210000||!salt||!expected)return false;const k=await crypto.subtle.importKey("raw",enc.encode(p),"PBKDF2",false,["deriveBits"]);const bits=await crypto.subtle.deriveBits({name:"PBKDF2",salt:fromB64u(salt),iterations:210000,hash:"SHA-256"},k,256);const actual=b64u(bits);return actual.length===expected.length&&[...actual].every((c,i)=>c===expected[i])}
+async function sign(v,s){const k=await crypto.subtle.importKey("raw",enc.encode(s),{name:"HMAC",hash:"SHA-256"},false,["sign"]);return b64u(await crypto.subtle.sign("HMAC",k,enc.encode(v)))}
+export async function issueSession(u,s){const p=b64u(enc.encode(JSON.stringify({sub:u.id,role:u.role,exp:Date.now()+7*86400000})));return p+"."+await sign(p,s)}
+export async function readSession(req,s){const c=req.headers.get("Cookie")||"";const t=c.match(/(?:^|;\\s*)nexora_session=([^;]+)/)?.[1];if(!t||!s)return null;const [p,sig]=t.split(".");if(!p||!sig||(await sign(p,s))!==sig)return null;try{const d=JSON.parse(new TextDecoder().decode(fromB64u(p)));return d.exp>Date.now()?d:null}catch{return null}}
+export const json=(d,status=200,h={})=>new Response(JSON.stringify(d),{status,headers:{"Content-Type":"application/json; charset=utf-8","Cache-Control":"no-store",...h}});
+export const cookie=(t,maxAge=604800)=>"nexora_session="+t+"; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age="+maxAge;
+export async function currentUser(req,env){const s=await readSession(req,env.SESSION_SECRET);if(!s)return null;return await env.NEXORA_DB.prepare("SELECT id,email,display_name,role,status FROM members WHERE id=?").bind(s.sub).first()}
