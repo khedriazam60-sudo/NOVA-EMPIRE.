@@ -14,3 +14,13 @@ Mining balances are simulated in-game points only. No real Bitcoin is mined and 
 
 ## Run
 Open `index.html` in a modern browser, or deploy this repository with Cloudflare Pages.
+
+## NEXORA DIGITAL
+The independent multilingual digital-income landing page is available at:
+
+- [Open NEXORA DIGITAL](digital-income.html)
+- Languages: Persian, English, Arabic, Turkish, and French
+- Main page file: `digital-income.html`
+- Brand asset: `logo.svg`
+
+This page is kept separate from the NOVA EMPIRE browser-game prototype.
